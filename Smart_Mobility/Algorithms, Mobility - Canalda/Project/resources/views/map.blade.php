@@ -197,7 +197,7 @@
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <span id="dateLabel" class="text-[11px] text-[#4B5563] block mb-1">Date</span>
-                            <input id="inputDate" type="date" value="2026-10-27"
+                            <input id="inputDate" type="date" value="{{ now()->toDateString() }}"
                                 min="{{ $bootstrap['feed_meta']['valid_from'] }}"
                                 max="{{ $bootstrap['feed_meta']['valid_until'] }}"
                                 class="w-full text-xs font-mono-tag border border-[#E5E7EB] rounded-lg p-2 bg-white focus:border-[#FF5722] outline-none">

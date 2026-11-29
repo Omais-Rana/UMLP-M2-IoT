@@ -144,6 +144,7 @@ This file records the mobility-platform improvements completed in this conversat
   - Localization: Added full English and French i18n support for all share modal labels, copy prompts, and code input helpers.
   - Feature Testing: Added `tests/Feature/SharePlanApiTest.php` with complete test coverage for storing plans, retrieving plans by code (case-insensitively), 30-minute expiration check, pruning, validation error handling, and 404 responses.
 - Maintained full test suite and code style: all PHPUnit tests pass, Laravel Pint cleanly applied, and production frontend assets rebuilt with Vite.
+- Updated the date selector (`#inputDate`) in `resources/views/map.blade.php` to default to today's date (`now()->toDateString()`) instead of the hardcoded `2026-10-27`.
 
 ### Phase 2: Static public places from Montbéliard and Belfort
 
