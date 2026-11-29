@@ -1,0 +1,67 @@
+**TECHNOLOGY TRAJECTORY**  
+| Step | Current State | Target (TRL 6) | Key Technical Milestones | Validation Method |
+|------|---------------|----------------|--------------------------|-------------------|
+| 1. Network Layer | Wi‑Fi 2.4 GHz, 5‑day battery life | Low‑power, long‑range (LoRaWAN or BLE‑mesh) with ≥ 30‑day autonomy | • Prototype of LoRaWAN gateway‑compatible module<br>• Battery‑life test under realistic data‑rate (1 msg/15 min)<br>• Indoor/outdoor range test (≥ 200 m) | Lab‑based battery and range tests; field pilot with a single sensor |
+| 2. Edge Processing | Full‑size sensor board, 5‑day battery | Optimised firmware (sleep modes, duty‑cycling) and power‑management IC | • Firmware update to reduce idle power<br>• Integration of low‑power regulator | Power‑profiling on prototype |
+| 3. Data Integrity & Security | Basic Wi‑Fi transmission | End‑to‑end encryption, OTA update, fault‑tolerance | • TLS/DTLS implementation<br>• OTA firmware update test | Security audit, OTA test in controlled network |
+| 4. Integration Layer | Lab‑only API | Cloud‑ready REST/ MQTT interface, data‑visualisation dashboard | • API design, containerised edge gateway<br>• Dashboard mock‑up | Integration test with cloud platform (AWS/ Azure) |
+
+**PRODUCT VALIDATION**  
+| Validation Need | Current Status | Gap | Suggested Action |
+|-----------------|----------------|-----|------------------|
+| Formal local‑authority commitment | **Not confirmed** | Mandatory for DEMO‑TECH 2027 | Secure signed MoU or pilot agreement |
+| Field‑range & network coverage | Lab‑only | Unknown | Deploy pilot sensors in target building |
+| Battery life under real traffic | 5 days | < 30 days (target for TRL 6) | Implement low‑power network, re‑measure |
+| User‑acceptance & ROI | No data | Unknown | Conduct survey with facility managers; build cost‑benefit model |
+| Total‑cost comparison | Not quantified | Unknown | Compile CAPEX/OPEX for sensor vs manual reading |
+
+**FUNDING**  
+| Fund | Eligibility (as of 25 Nov 2026) | Status | Next Step |
+|------|--------------------------------|--------|-----------|
+| **DEMO‑TECH 2027** | French SME, TRL 4/5 entry, local‑authority commitment | **INCOMPATIBLE** (commitment missing) | Obtain commitment; re‑apply if deadline still open |
+| **SCALE‑UP INDUSTRIE 2027** | TRL ≥ 6 entry | **INCOMPATIBLE** (TRL 4) | Advance to TRL 6 before applying |
+| **IOT‑PILOT 2026** | Deadline 30 Sep 2026 | **INCOMPATIBLE** (deadline passed) | None |
+| **EURO‑DEMO 2027** | At least two EU entities | **TO VERIFY** (consortium unknown) | Identify and engage EU partners; confirm consortium composition |
+
+*Additional avenues (not covered in the review)*  
+- Horizon Europe “Innovation and Research” calls (e.g., “Digital Innovation Hubs”) – may accept TRL 4 with demonstration plan.  
+- French national R&D grants (ANR) – “Sustainable Building” or “Smart Cities” programmes.  
+- Local municipal R&D funds – often allow pilot projects without full TRL 6.
+
+**RISKS / UNKNOWNS**  
+1. **Local‑authority commitment** – Without a signed agreement, DEMO‑TECH 2027 and any pilot funding are blocked.  
+2. **Consortium composition** – EURO‑DEMO 2027 requires at least two EU entities; absence of partners defeats eligibility.  
+3. **Battery life** – 5‑day autonomy is far below typical building‑monitoring requirements; may invalidate TRL 6 claim.  
+4. **Network coverage** – Wi‑Fi may not be viable in all public buildings; LoRaWAN coverage must be proven.  
+5. **Cost‑benefit evidence** – Without quantified ROI, both investors and local authorities may be reluctant to commit.  
+6. **Regulatory compliance** – IoT devices in public buildings must meet CE, GDPR, and data‑security standards; gaps could delay deployment.
+
+**ACTION PLAN**  
+
+| Priority | Action | Owner | Deadline (within 24 mo) | Deliverable |
+|----------|--------|-------|------------------------|-------------|
+| **Immediate (0‑3 mo)** | 1. Draft and sign MoU with local authority pilot site. | Project Lead | Month 1 | Signed MoU |
+| | 2. Identify and secure at least one EU partner (e.g., university or SME) to satisfy EURO‑DEMO 2027. | Business Development | Month 2 | Partner agreement |
+| | 3. Redesign sensor board for LoRaWAN; procure low‑power module. | Engineering | Month 3 | LoRaWAN prototype |
+| **Early (3‑6 mo)** | 4. Conduct battery‑life test (≥ 30 days) under realistic data‑rate. | QA | Month 4 | Battery‑life report |
+| | 5. Perform indoor/outdoor range test (≥ 200 m). | QA | Month 5 | Range test report |
+| | 6. Implement and test end‑to‑end encryption & OTA. | Software | Month 6 | Security audit |
+| **Mid (6‑12 mo)** | 7. Deploy pilot sensors in the pilot building; collect data for 3 months. | Field Ops | Month 9 | Pilot data set |
+| | 8. Conduct user‑acceptance survey & build cost‑benefit model. | PM | Month 10 | ROI report |
+| | 9. Prepare TRL 6 documentation (proof‑of‑concept, field data). | PM | Month 11 | TRL 6 dossier |
+| **Late (12‑18 mo)** | 10. Apply for EURO‑DEMO 2027 (or alternative EU call). | PM | Month 12 | Application |
+| | 11. Prepare internal pitch for national R&D grant (ANR). | PM | Month 14 | Grant proposal |
+| | 12. Update marketing materials with validated benefits. | Marketing | Month 15 | Brochure / website |
+| **End (18‑24 mo)** | 13. Scale production prototype for broader deployment. | Engineering | Month 20 | Production-ready unit |
+| | 14. Finalise commercial roadmap & pricing. | Finance | Month 22 | Business plan |
+| | 15. Review and adjust risk mitigation plan. | Risk Manager | Month 24 | Updated risk register |
+
+**FINAL RECOMMENDATION**  
+1. **Secure a formal commitment from the local authority** immediately; this unlocks DEMO‑TECH 2027 and any pilot‑type funding.  
+2. **Form a EU consortium** to satisfy EURO‑DEMO 2027 requirements; a partnership with a university or another SME can also strengthen future Horizon Europe applications.  
+3. **Shift the network stack to LoRaWAN** (or a comparable low‑power, long‑range technology) to meet the ≥ 30‑day battery life target essential for TRL 6.  
+4. **Validate field performance** (range, battery, data integrity) in a real building environment before TRL 6 certification.  
+5. **Quantify the economic benefit** through a user‑acceptance study and a detailed cost‑benefit analysis to satisfy both funding bodies and future customers.  
+6. **Parallelly pursue alternative funding** (Horizon Europe “Digital Innovation Hubs”, ANR “Smart Buildings”) to diversify the financial base and mitigate the risk of any single fund’s rejection.  
+
+By following the above trajectory and action plan, the SME can elevate its IoT temperature‑monitoring system from TRL 4 to TRL 6 within the 24‑month horizon while positioning itself for successful funding and market entry.

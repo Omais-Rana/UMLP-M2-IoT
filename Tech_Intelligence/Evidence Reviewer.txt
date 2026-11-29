@@ -1,0 +1,2 @@
+The original Reviewer output is truncated. It cuts off mid-sentence in the FUND-B row, so FUND-C, FUND-D and the final TECHNOLOGY / PRODUCT / FUNDING summary are all missing. Hence we use a different prompt. We also add this line to all the scout prompts "Maximum 120 words. Compact bullet list, no table. Cite source IDs only."
+
