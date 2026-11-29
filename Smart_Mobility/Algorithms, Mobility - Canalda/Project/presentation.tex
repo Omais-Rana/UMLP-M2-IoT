@@ -1,0 +1,378 @@
+\documentclass[11pt,a4paper]{article}
+
+% Encoding & Fonts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+
+% Colors & Styling
+\usepackage{xcolor}
+\definecolor{BrandOrange}{RGB}{255, 87, 34}
+\definecolor{BrandDark}{RGB}{17, 24, 39}
+\definecolor{BrandGray}{RGB}{75, 85, 99}
+\definecolor{LightBg}{RGB}{249, 250, 251}
+\definecolor{SoftGreen}{RGB}{5, 150, 105}
+
+% Layout, Headers, Lists, Tables
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, backgrounds}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=BrandOrange,
+    urlcolor=BrandOrange,
+    citecolor=BrandDark,
+    pdftitle={Smart.Mobility — Multimodal Group Meeting Planner},
+}
+
+% Section Formatting
+\titleformat{\section}
+    {\Large\bfseries\color{BrandDark}}
+    {\thesection.}{0.6em}{}
+    [\vspace{2pt}{\color{BrandOrange}\titlerule[1.2pt]}]
+
+\titleformat{\subsection}
+    {\large\bfseries\color{BrandDark}}
+    {\thesubsection}{0.6em}{}
+
+\titleformat{\subsubsection}
+    {\normalsize\bfseries\color{BrandGray}}
+    {\thesubsubsection}{0.6em}{}
+
+% Header & Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{BrandGray}{Smart.Mobility --- Technical Project Report}}
+\fancyhead[R]{\small\textcolor{BrandGray}{Belfort \& Montb\'eliard}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Spacing
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% ---------------------------------------------------------
+% Title Block
+% ---------------------------------------------------------
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Huge\bfseries\color{BrandDark} Smart.Mobility \par}
+    \vspace{0.4cm}
+    {\Large\color{BrandOrange}\bfseries Multimodal Group Meeting Planner \par}
+    \vspace{0.2cm}
+    {\large\color{BrandGray} Belfort \& Montb\'eliard Region \par}
+    \vspace{1.2cm}
+    \rule{\textwidth}{1.5pt}
+    \vspace{0.8cm}
+    {\large\textbf{Comprehensive Project Report \& Technical Documentation} \par}
+    \vspace{1.5cm}
+
+    \begin{minipage}{0.85\textwidth}
+        \centering
+        \small\color{BrandGray}
+        A multimodal group coordination platform combining scheduled public transit (Optymo, \'evolitY, SNCF TER), walking, personal cars, and 2-opt carpooling with real-time asynchronous execution and ephemeral 30-minute route sharing.
+    \end{minipage}
+
+    \vspace{2cm}
+    {\normalsize\bfseries\color{BrandDark} Authors \par}
+    \vspace{0.3cm}
+    {\normalsize\color{BrandGray}
+        Author Name 1 \\
+        Author Name 2 \\
+        Author Name 3 \par
+    }
+
+    \vfill
+    {\large \today \par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ---------------------------------------------------------
+% 1. Executive Summary
+% ---------------------------------------------------------
+\section{Executive Summary \& Project Vision}
+
+\textbf{Smart.Mobility} is a multimodal group meeting and itinerary planning web application designed for the \textbf{Belfort--Montb\'eliard} urban and interurban region (France). It solves the real-world coordination problem of getting a group of geographically distributed participants---with heterogeneous transport options (public transit, walking, personal cars, and carpooling)---to converge at a shared destination or intermediate meeting point at a target time.
+
+Instead of planning isolated point-to-point trips, Smart.Mobility evaluates \textbf{group convergence strategies}, \textbf{carpool pickup assignments}, and \textbf{scheduled public transit timetables} (urban buses and regional TER trains) to present clear, actionable, and shareable itineraries on an interactive map.
+
+% ---------------------------------------------------------
+% 2. Problem Statement & Objectives
+% ---------------------------------------------------------
+\section{Problem Statement \& Objectives}
+
+\subsection{The Challenge}
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Multi-Origin Group Coordination:} Participants start from different locations across Belfort, Montb\'eliard, and surrounding towns.
+    \item \textbf{Heterogeneous Mobility Modes:} Some participants own personal cars, while others rely on walking and public transit (Optymo in Belfort, \'evolitY in Montb\'eliard, SNCF TER regional rail).
+    \item \textbf{Time Constraints (\texttt{depart\_at} vs.\ \texttt{arrive\_by}):} Groups need to either depart at a given time or arrive strictly by a deadline.
+    \item \textbf{Carpooling Complexity:} Drivers can pick up car-less participants along the way, requiring detour/wait optimization and clear driver-passenger assignment.
+    \item \textbf{Shareability:} Once a group itinerary is planned, participants need a fast, frictionless way to share the exact route without re-entering all parameters.
+\end{enumerate}
+
+\subsection{Core Objectives}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Unified Multimodal Routing:} Combine Connection Scan Algorithm (CSA) for scheduled transit with Haversine/detour-factored road and walking models.
+    \item \textbf{Smart Convergence:} Identify the optimal meeting point (hub) or direct-to-destination strategy, including driver convergence and carpool pickups.
+    \item \textbf{Performance \& Scalability:} Handle real-world GTFS datasets (2,387 stops, 89 routes, 10,579 trips, 264,604 stop times) within standard PHP memory limits (128\,MB) using queued background execution and streaming SQL queries.
+    \item \textbf{Intuitive Bilingual UI:} Interactive Leaflet map with EN/FR localization, searchable bus stop selectors, and ephemeral 30-minute shareable route codes.
+\end{itemize}
+
+% ---------------------------------------------------------
+% 3. Technology Stack & Architecture
+% ---------------------------------------------------------
+\section{Technology Stack \& Architecture}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{@{} >{\bfseries}l l X @{}}
+        \toprule
+        Layer & Technology & Purpose \\
+        \midrule
+        Backend Framework & Laravel 13 (PHP 8.4) & REST API, queued jobs, Eloquent ORM, validation, scheduling \\
+        Database & MySQL (\texttt{misc}) & GTFS timetable storage, candidate hubs, \texttt{planning\_runs}, \texttt{shared\_plans}, queue \& cache \\
+        Testing Database & SQLite (\texttt{:memory:}) & Isolated PHPUnit test runs \\
+        Frontend & Vanilla JS (ES6+), Blade, Tailwind CSS v4, Vite 8 & Interactive UI, sidebar controls, results drawer, modals \\
+        Mapping & Leaflet.js + OpenStreetMap & Interactive map, custom markers, color-coded polylines, popups \\
+        Code Quality & PHPUnit 12, Laravel Pint & Feature/unit test suite (32 tests, 153 assertions), PSR-12/Laravel formatting \\
+        Local Environment & Laravel Herd & Local \texttt{.test} serving and PHP 8.4 runtime \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Smart.Mobility technology stack.}
+\end{table}
+
+\subsection{System Architecture Diagram}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        node distance=1.1cm and 1.4cm,
+        box/.style={rectangle, rounded corners=4pt, draw=BrandDark, fill=LightBg, thick, align=center, minimum width=3.1cm, minimum height=0.9cm, font=\footnotesize},
+        db/.style={cylinder, shape border rotate=90, draw=BrandDark, fill=orange!10, thick, aspect=0.25, align=center, minimum width=2.4cm, minimum height=1.1cm, font=\footnotesize},
+        arrow/.style={-{Stealth[length=2.5mm]}, thick, BrandDark}
+    ]
+        \node[box, fill=blue!8] (UI) {Frontend UI\\(Blade + Leaflet.js + Tailwind)};
+        \node[box, right=of UI] (API) {Laravel 13\\REST API};
+        \node[db, right=of API] (DB) {MySQL\\(\texttt{misc})};
+
+        \node[box, below=of API] (Queue) {Database Queue Worker\\(\texttt{PlanningRun} Job)};
+        \node[box, below=of UI] (Share) {\texttt{SharePlanController}\\(6-char Codes, 30m TTL)};
+        \node[box, below=of Queue] (Engine) {Planning Engine\\(CSA + Hub Finder + 2-opt)};
+        \node[box, right=of Engine] (GTFS) {GTFS \& Hub Importer\\(Optymo, \'evolitY, TER)};
+
+        \draw[arrow] (UI) -- node[above, font=\scriptsize]{HTTP / JSON} (API);
+        \draw[arrow] (API) -- node[right, font=\scriptsize]{202 Accepted} (Queue);
+        \draw[arrow] (API) -- (Share);
+        \draw[arrow] (Share) -| (DB);
+        \draw[arrow] (Queue) -- (Engine);
+        \draw[arrow] (Engine) -| node[pos=0.25, above, font=\scriptsize]{Streaming SQL} (DB);
+        \draw[arrow] (GTFS) -- node[right, font=\scriptsize]{Normalized Feeds} (DB);
+        \draw[arrow, dashed, BrandOrange] (UI) to[bend left=22] node[above, font=\scriptsize]{Poll Progress} (API);
+    \end{tikzpicture}
+    \caption{High-level system architecture.}
+\end{figure}
+
+\subsection{Architectural Layers}
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Data Ingestion Layer (\texttt{app/Console/Commands/ImportGtfs.php}):}
+    \begin{itemize}
+        \item Imports multi-operator GTFS feeds (directories or ZIPs) for \textbf{Optymo} (Belfort), \textbf{\'evolitY} (Montb\'eliard), and \textbf{SNCF TER} (filtered to regional stops).
+        \item Normalizes encodings (mojibake fixes), extended GTFS times (e.g., \texttt{25:30:00}), booleans, and feed-qualified IDs (\texttt{feed\_id}).
+        \item Imports curated static meeting-point hubs from \texttt{storage/app/data/candidates.json} and destinations from \texttt{places.json}.
+    \end{itemize}
+    \item \textbf{Routing \& Planning Engine (\texttt{app/Services/Planning/}):}
+    \begin{itemize}
+        \item \textbf{Connection Scan Algorithm (CSA):} Forward scan (\texttt{earliestArrival}) for \texttt{depart\_at} and reverse scan (\texttt{latestDeparture}) for \texttt{arrive\_by}.
+        \item \textbf{Pareto \& Reachability Ranking (\texttt{MeetingPointFinder}):} Evaluates candidate hubs, ranks by participant reachability and travel-time metrics, and selects the single best meeting point option plus one direct independent option.
+        \item \textbf{Carpool Solver:} Assigns opted-in passengers to specific drivers using nearest-neighbour + 2-opt ordering, respecting \texttt{max\_detour\_min} (15\,min) and \texttt{max\_wait\_min} (10\,min).
+    \end{itemize}
+    \item \textbf{Asynchronous Execution \& Progress Tracking:}
+    \begin{itemize}
+        \item \texttt{POST /api/plan} dispatches a database-backed queued job (\texttt{PlanningRun}), returning a \texttt{planning\_id} immediately (\texttt{202 Accepted}).
+        \item Frontend polls \texttt{GET /api/plan/\{runId\}/progress} (non-cacheable) to display a live progress bar and per-participant status.
+    \end{itemize}
+    \item \textbf{Ephemeral Route Sharing (\texttt{SharePlanController}, \texttt{SharedPlan}):}
+    \begin{itemize}
+        \item \texttt{POST /api/share-plan} generates a unique 6-character unambiguous alphanumeric code (e.g., \texttt{4RTCZJ}, excluding \texttt{0/O/1/I}) with a \textbf{30-minute TTL} (\texttt{expires\_at}).
+        \item \texttt{GET /api/share-plan/\{code\}} restores the full option, meeting points, destination, and participant colors/markers without altering the left input form.
+    \end{itemize}
+\end{enumerate}
+
+% ---------------------------------------------------------
+% 4. Key Features & User Workflow
+% ---------------------------------------------------------
+\section{Key Features \& User Workflow}
+
+\subsection{Interactive Map \& Participant Setup}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Destination Selection:} Searchable dropdown of regional places/stops (\texttt{places.json} + GTFS stops) or drag-and-drop red marker on the map.
+    \item \textbf{Participant Management:}
+    \begin{itemize}
+        \item Click directly on the map or use the \textbf{Add} button to create participants.
+        \item Each participant card features a \textbf{searchable bus stop dropdown} (\texttt{bootstrapStops}) that syncs coordinates and map markers.
+        \item \textbf{Personal Car \& Carpooling:} Checking ``Personal car'' restricts the driver to car/carpool transport. Drivers see explicit passenger checkboxes (\emph{``Share ride with Participant A''}, etc.) for clear many-to-many carpool assignment.
+    \end{itemize}
+    \item \textbf{Time Mode:} Toggle between \textbf{Depart at} and \textbf{Arrive by} with date and time pickers (defaulting to today's date).
+\end{itemize}
+
+\subsection{Multimodal Planning \& Results}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Two Clear Options:}
+    \begin{enumerate}
+        \item \textbf{Meeting Point / Carpool Option:} Participants converge at the optimal hub (or carpool pickup) before taking the final group transit leg (resolved to real GTFS line names, modes, and colors) or driving together.
+        \item \textbf{Direct Independent Option:} Each participant travels directly to the final destination.
+    \end{enumerate}
+    \item \textbf{Visualizations:}
+    \begin{itemize}
+        \item Color-coded polylines per participant; dashed lines for walking and \texttt{car\_passenger} legs.
+        \item Persistent labeled markers for \textbf{Convergence Meeting Points (\texttt{M})} and \textbf{Carpool Pickups}.
+        \item Collapsible route-detail cards showing transfers, walking distance, wait time, and leg-by-leg schedules.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Ephemeral Code Sharing (30-Minute Expiry)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{On-Demand Generation:} Clicking \textbf{Generate Code} inside any planned route option creates a 6-character code in \texttt{shared\_plans} and opens a modal showing the code, \textbf{``Expires in 30 minutes''} notice, and a \textbf{Copy Code} button (with \texttt{navigator.clipboard} + \texttt{execCommand} fallback for non-HTTPS \texttt{.test} domains).
+    \item \textbf{Instant Loading:} Entering a code in the top header bar (\textbf{Enter} button) or visiting \texttt{/?code=XXXXXX} loads the shared route, meeting points, and participant markers directly onto the map.
+    \item \textbf{Automatic Cleanup:} Expired codes are rejected with \texttt{404} and deleted on access, pruned on new code generation, and scheduled for cleanup every 30 minutes via Laravel's \texttt{Prunable} trait (\texttt{model:prune}).
+\end{itemize}
+
+\subsection{Asynchronous Planning \& Ephemeral Sharing Flows}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        actor/.style={rectangle, draw=BrandDark, fill=LightBg, thick, minimum width=2.2cm, minimum height=0.65cm, font=\footnotesize\bfseries},
+        msg/.style={-{Stealth[length=2mm]}, thick, font=\scriptsize}
+    ]
+        \node[actor] (U) {User};
+        \node[actor, right=0.8cm of U] (UI) {Frontend (\texttt{map.js})};
+        \node[actor, right=0.8cm of UI] (API) {Laravel API};
+        \node[actor, right=0.8cm of API] (W) {Queue Worker};
+        \node[actor, right=0.8cm of W] (DB) {MySQL (\texttt{misc})};
+
+        \foreach \n in {U,UI,API,W,DB} {
+            \draw[dashed, gray] (\n.south) -- ++(0,-4.8);
+        }
+
+        \draw[msg] ([yshift=-0.5cm]U.south) -- node[above]{1. Calculate Route} ([yshift=-0.5cm]UI.south);
+        \draw[msg] ([yshift=-0.95cm]UI.south) -- node[above]{\texttt{POST /api/plan}} ([yshift=-0.95cm]API.south);
+        \draw[msg] ([yshift=-1.4cm]API.south) -- node[above]{Create \texttt{PlanningRun}} ([yshift=-1.4cm]DB.south);
+        \draw[msg, dashed] ([yshift=-1.85cm]API.south) -- node[above]{202 (\texttt{planning\_id})} ([yshift=-1.85cm]UI.south);
+        \draw[msg, BrandOrange] ([yshift=-2.3cm]UI.south) -- node[above]{Poll \texttt{/progress} (750ms)} ([yshift=-2.3cm]API.south);
+        \draw[msg] ([yshift=-2.75cm]W.south) -- node[above]{Stream GTFS \& Solve} ([yshift=-2.75cm]DB.south);
+        \draw[msg, SoftGreen] ([yshift=-3.2cm]API.south) -- node[above]{Options Ready} ([yshift=-3.2cm]UI.south);
+
+        \draw[msg] ([yshift=-3.8cm]U.south) -- node[above]{2. Generate Code} ([yshift=-3.8cm]UI.south);
+        \draw[msg] ([yshift=-4.25cm]UI.south) -- node[above]{\texttt{POST /api/share-plan}} ([yshift=-4.25cm]API.south);
+        \draw[msg] ([yshift=-4.7cm]API.south) -- node[above]{Store (+30m TTL)} ([yshift=-4.7cm]DB.south);
+    \end{tikzpicture}
+    \caption{Sequence diagram for asynchronous route planning and ephemeral code generation.}
+\end{figure}
+
+% ---------------------------------------------------------
+% 5. Technical Deep Dive: Algorithms & Optimizations
+% ---------------------------------------------------------
+\section{Technical Deep Dive: Algorithms \& Optimizations}
+
+\subsection{Feed-Qualified Connection Scan Algorithm (CSA)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Why CSA?} CSA scans a sorted array of timetable connections in a single linear pass, making it fast and memory-efficient for public transit networks.
+    \item \textbf{Feed Qualification:} Stops, trips, and routes are qualified by \texttt{feed\_id} to prevent ID collisions across Optymo, \'evolitY, and SNCF TER feeds.
+    \item \textbf{Reverse CSA for \texttt{arrive\_by}:} Instead of slow hourly forward-sampling, \texttt{ConnectionScan::latestDeparture} scans backwards from the target arrival time to find the latest feasible departure.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.85cm and 1.1cm,
+        b/.style={rectangle, rounded corners=3pt, draw=BrandDark, fill=LightBg, thick, align=center, minimum width=2.7cm, minimum height=0.75cm, font=\scriptsize},
+        a/.style={-{Stealth[length=2mm]}, thick, BrandDark}
+    ]
+        \node[b, fill=orange!15] (P) {Participants};
+        \node[b, right=of P, yshift=1.1cm] (Car) {Driver Route +\\2-opt Pickups};
+        \node[b, right=of P] (Pick) {Picked up at Origin\\(\texttt{car\_passenger})};
+        \node[b, right=of P, yshift=-1.1cm] (Tr) {Walk + CSA Transit\\(Bus / TER)};
+        \node[b, right=of Pick, xshift=0.3cm, fill=blue!10] (Hub) {Best Meeting\\Point Hub};
+        \node[b, below=of Hub, yshift=-0.3cm, fill=green!10] (Dest) {Final\\Destination};
+
+        \draw[a] (P) -- (Car);
+        \draw[a] (P) -- (Pick);
+        \draw[a] (P) -- (Tr);
+        \draw[a] (Pick) -- (Car);
+        \draw[a] (Car) -- (Hub);
+        \draw[a] (Tr) -- (Hub);
+        \draw[a] (Hub) -- node[right, font=\scriptsize]{Group Leg (Option 1)} (Dest);
+        \draw[a, dashed] (P) |- node[pos=0.75, below, font=\scriptsize]{Option 2: Direct Journey} (Dest);
+    \end{tikzpicture}
+    \caption{Multimodal routing and convergence strategy.}
+\end{figure}
+
+\subsection{Memory \& Performance Optimizations}
+Real-world GTFS data (264k+ stop times) initially caused PHP memory exhaustion. Two major optimization phases resolved this:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Phase 1 (Request-Scoped Dataset):} Stops, candidates, and routes are loaded once per planning request with narrow column projections.
+    \item \textbf{Phase 2 (Streaming SQL \& Versioned Cache):} Stop times are streamed in departure order via SQL joins (\texttt{stop\_times} + \texttt{trips}), eliminating full PHP collection copies and reducing peak memory for 10-participant scenarios from \textgreater\,512\,MB down to \textbf{\textasciitilde118\,MB} (completing in \textasciitilde10.4\,s under default 128\,MB PHP limits).
+    \item \textbf{Walking \& Spatial Pruning:} Origin, destination, transfer, and total walking are capped at \textbf{300\,m}, pruning unreachable stops early.
+\end{itemize}
+
+\subsection{Scope Refinement}
+Prototype Optymo GBFS bike-share (\texttt{velo}) and car-share (\texttt{gbfs\_car}) integrations, \texttt{ImportGbfs}, \texttt{car\_parks}, and static transitive-closure matrices were removed to keep the platform focused, reliable, and maintainable around \textbf{urban buses, TER trains, and personal cars/carpools}.
+
+% ---------------------------------------------------------
+% 6. API Endpoints Reference
+% ---------------------------------------------------------
+\section{API Endpoints Reference}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{@{} >{\ttfamily\bfseries}l >{\ttfamily}l X @{}}
+        \toprule
+        Method & Endpoint & Description \\
+        \midrule
+        GET & /api/bootstrap & Returns bounding box, places, stops, and GTFS feed validity metadata \\
+        POST & /api/plan & Validates request and dispatches queued \texttt{PlanningRun} (\texttt{202 Accepted}) \\
+        GET & /api/plan/\{runId\}/progress & Returns live per-participant progress and final options (\texttt{no-store}) \\
+        GET & /api/stops/search & Accent-insensitive, coordinate-aware GTFS stop search \\
+        POST & /api/share-plan & Stores option, destination, and participants; returns 6-char code + \texttt{expires\_at} \\
+        GET & /api/share-plan/\{code\} & Retrieves active shared plan (case-insensitive); purges \& 404s if expired \\
+        \bottomrule
+    \end{tabularx}
+    \caption{REST API endpoints.}
+\end{table}
+
+% ---------------------------------------------------------
+% 7. Testing & Quality Assurance
+% ---------------------------------------------------------
+\section{Testing, Quality Assurance \& Future Work}
+
+\subsection{Quality Assurance}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Test Suite:} PHPUnit 12 (\texttt{php artisan test --compact}) --- \textbf{32 tests, 153 assertions passing}. Covers GTFS normalization, heterogeneous fixtures, stop search, CSA forward/reverse routing, carpool pickup ordering \& capacity, \texttt{arrive\_by} cutoffs, and \texttt{SharePlanApiTest} (code generation, case-insensitive retrieval, 30-min expiry, pruning, validation).
+    \item \textbf{Code Style:} Enforced with \textbf{Laravel Pint} (\texttt{vendor/bin/pint --dirty --format agent}).
+    \item \textbf{Frontend Build:} Compiled cleanly with \textbf{Vite 8} (\texttt{npm run build}).
+\end{itemize}
+
+\subsection{Planned Future Work}
+\begin{enumerate}[leftmargin=*]
+    \item Run browser-level end-to-end smoke checks against the locally served application.
+    \item Compact predecessor and connection representations further if larger feeds or concurrent workloads exceed the current memory envelope.
+    \item Review routing performance and add indexes or narrower queries if production-scale profiling identifies bottlenecks.
+\end{enumerate}
+
+\end{document}
